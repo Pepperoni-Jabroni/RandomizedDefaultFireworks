@@ -96,7 +96,7 @@ public abstract class FireworkRocketEntityRandomizer extends Projectile {
         boolean trail = randomFlickerTrail == 7 || randomFlickerTrail == 9;
         boolean flicker = randomFlickerTrail == 8 || randomFlickerTrail == 9;
         return new FireworkExplosion(
-                FireworkExplosion.Shape.byId(random.nextInt(5)),
+                FireworkExplosion.Shape.values()[random.nextInt(FireworkExplosion.Shape.values().length)],
                 getRandomColors(random, 1),   // Colors
                 getRandomColors(random, 5),   // FadeColors (1 in 5 chance)
                 trail,
@@ -138,7 +138,7 @@ public abstract class FireworkRocketEntityRandomizer extends Projectile {
         do {
             c = DyeColor.byId(random.nextInt(16));
         } while (idsToAvoid.contains(c.getId()));
-        return c.getFireworkColor();
+        return FireworkExplosion.defaultFireworkTint(c);
     }
 
     // Dummy
